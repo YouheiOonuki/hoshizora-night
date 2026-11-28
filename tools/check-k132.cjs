@@ -1,5 +1,5 @@
 // K132 の受け入れ（ROADMAP 7.15.1）のうち、ブラウザで動かして確かめるもの。CI では走らせない（ブラウザが要る）。
-//   NODE_PATH=$(npm root -g) PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers node tools/check-k132.cjs [スクショと結果の出力先]
+//   PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers node tools/check-k132.cjs [スクショと結果の出力先]
 // WebKit が手元に無いので、iPhone は Playwright の iPhone の設定（画面の大きさ・DPR・タッチ・UA）を Chromium で使う。
 // ヘッドレスの Chromium はソフトウェア描画（SwiftShader）なので、fps は実機の値ではない（段階の切り替えが動くかだけを見る）
 //  1 iPhone の画面（日英・場所の一覧・星を選んだところ）: 横にはみ出さない・部品が画面の中で重ならない・時刻 28 px
@@ -13,7 +13,7 @@
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
-const { chromium, devices } = require('playwright');
+const { chromium, devices } = (process.env.NODE_PATH ? require : require('module').createRequire(require('path').join(process.env.LOCALAPPDATA || '', 'yorozu-design', 'pw', 'node_modules', 'x.js')))('playwright');
 const { serve } = require('./serve.cjs');
 
 const OUT = path.resolve(process.argv[2] || path.join(__dirname, '..', '..', 'k132-check'));

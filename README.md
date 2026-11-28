@@ -45,7 +45,7 @@ yorozu-craft のツールの1つです（共通ルールは [youheioonuki.github
 
 - 同じ星が同じ位置（`tests/match.test.js` はそのまま）。星座絵・実写・暗い星の位置は `tests/wow.test.js`
 - 新しい英語の文はオーナーの承認待ち（一覧は企画書 75。`render/wow.js` の `TEXT.en`）
-- 画面の確かめとスクショ（スマホ・PC、機能ごと）: `NODE_PATH=$(npm root -g) PLAYWRIGHT_BROWSERS_PATH=<ブラウザの置き場> node tools/check-wow2.cjs <出力先> [番号…]`
+- 画面の確かめとスクショ（スマホ・PC、機能ごと。Playwright は repo に入れない（NODE_PATH が在ればそこから、無ければ %LOCALAPPDATA%\yorozu-design\pw\node_modules から読む。yorozu-plans D958））: `PLAYWRIGHT_BROWSERS_PATH=<ブラウザの置き場> node tools/check-wow2.cjs <出力先> [番号…]`
 
 ## 生まれた日の星空ポスター（K43、`/hoshizora-night/poster/`）
 
@@ -61,7 +61,7 @@ yorozu-craft のツールの1つです（共通ルールは [youheioonuki.github
 | 確かめること | どこで |
 |---|---|
 | 紙の寸法・画素数・塗り足し・割り付けが余白の内側・同じ星が同じ位置（1 px 以内）・PDF の箱と xref・PNG の pHYs | `tests/poster.test.js` |
-| PDF を実際にダウンロードして寸法と dpi・PNG の星が予測した画素に光るか・空の色・外向きの要求・スクショ | `NODE_PATH=$(npm root -g) PLAYWRIGHT_BROWSERS_PATH=<ブラウザの置き場> node tools/check-k43.cjs [出力先]` |
+| PDF を実際にダウンロードして寸法と dpi・PNG の星が予測した画素に光るか・空の色・外向きの要求・スクショ | `PLAYWRIGHT_BROWSERS_PATH=<ブラウザの置き場> node tools/check-k43.cjs [出力先]` |
 | 印刷所に 1 枚出して色と細い線を見る | オーナー（A8） |
 
 ## 計算と星表は通常版から写す（手で分岐させない）
@@ -86,7 +86,7 @@ yorozu-craft のツールの1つです（共通ルールは [youheioonuki.github
 
 ## WebGL の技術確認
 
-`NODE_PATH=$(npm root -g) PLAYWRIGHT_BROWSERS_PATH=<ブラウザの置き場> node tools/measure-webgl.cjs [出力先]`
+`PLAYWRIGHT_BROWSERS_PATH=<ブラウザの置き場> node tools/measure-webgl.cjs [出力先]`
 
 - `tech/` の fps（390×844・DPR 3 と 1280×800・DPR 1）。ヘッドレスの Chromium はソフトウェア描画（SwiftShader）なので**参考値**。実機の値ではない
 - WebGL を切ったブラウザで `tech/`・`sketches/` を開くと `/hoshizora-sanpo/` に送られるか
@@ -110,7 +110,7 @@ yorozu-craft のツールの1つです（共通ルールは [youheioonuki.github
 | iPhone で表示崩れなし | `tools/check-k132.cjs`（1。WebKit が無いので Chromium に iPhone 13 の設定） |
 | Android 実機で fps 中央値 30 以上 | オーナー（`/hoshizora-night/?probe=off&fps=show` を開くと、左下に 3 秒ごとの fps・これまでの中央値（回数）が出る） |
 
-`NODE_PATH=$(npm root -g) PLAYWRIGHT_BROWSERS_PATH=<ブラウザの置き場> node tools/check-k132.cjs [出力先]`
+`PLAYWRIGHT_BROWSERS_PATH=<ブラウザの置き場> node tools/check-k132.cjs [出力先]`
 
 ## 試し描き（`sketches/`）
 

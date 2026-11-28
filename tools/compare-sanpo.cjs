@@ -1,11 +1,11 @@
 // 軽量版（hoshizora-sanpo）とフル版を同じ時刻・場所・向きで撮って並べる（企画書 74 の「明らかに上」を目で比べるため）。CI では走らせない。
-//   SANPO_DIR=<軽量版のクローン> NODE_PATH=$(npm root -g) PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers node tools/compare-sanpo.cjs [出力先]
+//   SANPO_DIR=<軽量版のクローン> PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers node tools/compare-sanpo.cjs [出力先]
 // 1 枚の PNG に左 = 軽量版・右 = フル版。スマホ（iPhone 13 の設定）と PC（1440×900）、冬（オリオン）と夏（天の川）
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
-const { chromium, devices } = require('playwright');
+const { chromium, devices } = (process.env.NODE_PATH ? require : require('module').createRequire(require('path').join(process.env.LOCALAPPDATA || '', 'yorozu-design', 'pw', 'node_modules', 'x.js')))('playwright');
 
 const NIGHT = path.resolve(__dirname, '..');
 const SANPO = path.resolve(process.env.SANPO_DIR || path.join(NIGHT, '..', 'hoshizora-sanpo'));

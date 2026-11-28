@@ -1,11 +1,11 @@
 // 企画書 75（フル版だけの 8 つの機能）の画面の確かめとスクショ（スマホ・PC、機能ごと）。CI では走らせない（ブラウザが要る）。
-//   NODE_PATH=$(npm root -g) PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers node tools/check-wow2.cjs <出力先> [機能の番号…]
+//   PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers node tools/check-wow2.cjs <出力先> [機能の番号…]
 // スマホは Playwright の iPhone 13 の設定を Chromium で（WebKit が無い）。ヘッドレスはソフトウェア描画なので fps は見ない。
 // 結果は <出力先>/result.json。OK でない項目があれば終了コード 1
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
-const { chromium, devices } = require('playwright');
+const { chromium, devices } = (process.env.NODE_PATH ? require : require('module').createRequire(require('path').join(process.env.LOCALAPPDATA || '', 'yorozu-design', 'pw', 'node_modules', 'x.js')))('playwright');
 const { serve } = require('./serve.cjs');
 
 const OUT = path.resolve(process.argv[2] || path.join(__dirname, '..', '..', 'k132w2'));

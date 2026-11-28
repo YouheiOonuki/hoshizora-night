@@ -1,6 +1,6 @@
 // WebGL の技術確認を Playwright（Chromium）で測る。CI では走らせない（ブラウザが要る）。
 //
-//   NODE_PATH=$(npm root -g) PLAYWRIGHT_BROWSERS_PATH=<ブラウザの置き場> node tools/measure-webgl.cjs [スクショの出力先]
+//   PLAYWRIGHT_BROWSERS_PATH=<ブラウザの置き場> node tools/measure-webgl.cjs [スクショの出力先]
 //
 // 1. tech/ の fps（スマホ 390×844・DPR 3 と PC 1280×800・DPR 1）。ヘッドレスなので GPU ではなくソフトウェア描画
 //    （SwiftShader）の参考値。実機の値ではない
@@ -11,7 +11,7 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
-const { chromium } = require('playwright');
+const { chromium } = (process.env.NODE_PATH ? require : require('module').createRequire(require('path').join(process.env.LOCALAPPDATA || '', 'yorozu-design', 'pw', 'node_modules', 'x.js')))('playwright');
 
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.resolve(process.argv[2] || path.join(ROOT, '..', 'k132-shots'));

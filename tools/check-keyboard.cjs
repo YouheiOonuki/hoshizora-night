@@ -1,10 +1,10 @@
 // キーボードで星を選ぶ・クイズに答える（Q-438）の確認。CI では走らせない（ブラウザが要る）。
-//   NODE_PATH=$(npm root -g) PLAYWRIGHT_BROWSERS_PATH=<ブラウザの置き場> node tools/check-keyboard.cjs
+//   PLAYWRIGHT_BROWSERS_PATH=<ブラウザの置き場> node tools/check-keyboard.cjs
 // 1. Tab で空の絵へ → 矢印キーで見まわし（左 → 右で元へ）→ Enter で解説が出る（星 3 つ）。まん中の的は出ていて、マウスで触ると消える
 // 2. クイズ: ヒントで答えの星座へ寄せ、空の絵で Enter → 1 問答えて正解が 1 つ増え、次の問いへ
 // 3. まん中から選んだもの ＝ 同じ点をマウスで押したときに選ばれるもの（10 の向き）
 'use strict';
-const { chromium } = require('playwright');
+const { chromium } = (process.env.NODE_PATH ? require : require('module').createRequire(require('path').join(process.env.LOCALAPPDATA || '', 'yorozu-design', 'pw', 'node_modules', 'x.js')))('playwright');
 const { serve } = require('./serve.cjs');
 
 const BLOCK = /cloudflareinsights|googlesyndication|doubleclick/;
