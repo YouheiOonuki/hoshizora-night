@@ -45,7 +45,7 @@ yorozu-craft のツールの1つです（共通ルールは [youheioonuki.github
 
 - 同じ星が同じ位置（`tests/match.test.js` はそのまま）。星座絵・実写・暗い星の位置は `tests/wow.test.js`
 - 新しい英語の文はオーナーの承認待ち（一覧は企画書 75。`render/wow.js` の `TEXT.en`）
-- 画面の確かめとスクショ（スマホ・PC、機能ごと。Playwright は repo に入れない（NODE_PATH が在ればそこから、無ければ %LOCALAPPDATA%\yorozu-design\pw\node_modules から読む。yorozu-plans D958））: `PLAYWRIGHT_BROWSERS_PATH=<ブラウザの置き場> node tools/check-wow2.cjs <出力先> [番号…]`
+- 画面の確かめとスクショ（スマホ・PC、機能ごと。Playwright は repo に入れない（NODE_PATH が在ればそこから、無ければ %USERPROFILE%\.yorozu\pw\node_modules から読む。yorozu-plans D1182））: `PLAYWRIGHT_BROWSERS_PATH=<ブラウザの置き場> node tools/check-wow2.cjs <出力先> [番号…]`
 
 ## 生まれた日の星空ポスター（K43、`/hoshizora-night/poster/`）
 

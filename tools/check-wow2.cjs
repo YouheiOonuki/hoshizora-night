@@ -5,7 +5,7 @@
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
-const { chromium, devices } = (process.env.NODE_PATH ? require : require('module').createRequire(require('path').join(process.env.LOCALAPPDATA || '', 'yorozu-design', 'pw', 'node_modules', 'x.js')))('playwright');
+const { chromium, devices } = (process.env.NODE_PATH ? require : require('module').createRequire(require('path').join(require('os').homedir(), '.yorozu', 'pw', 'node_modules', 'x.js')))('playwright');
 const { serve } = require('./serve.cjs');
 
 const OUT = path.resolve(process.argv[2] || path.join(__dirname, '..', '..', 'k132w2'));

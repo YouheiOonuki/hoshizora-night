@@ -25,7 +25,7 @@ function spec() {
 
 async function shoot(S) {
   const { serve } = require('./serve.cjs');
-  const { chromium } = (process.env.NODE_PATH ? require : require('module').createRequire(require('path').join(process.env.LOCALAPPDATA || '', 'yorozu-design', 'pw', 'node_modules', 'x.js')))('playwright');
+  const { chromium } = (process.env.NODE_PATH ? require : require('module').createRequire(require('path').join(require('os').homedir(), '.yorozu', 'pw', 'node_modules', 'x.js')))('playwright');
   const srv = await serve();
   const base = `http://127.0.0.1:${srv.address().port}/hoshizora-night/`;
   const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });

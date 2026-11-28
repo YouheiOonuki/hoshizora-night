@@ -4,7 +4,7 @@
 // 2. クイズ: ヒントで答えの星座へ寄せ、空の絵で Enter → 1 問答えて正解が 1 つ増え、次の問いへ
 // 3. まん中から選んだもの ＝ 同じ点をマウスで押したときに選ばれるもの（10 の向き）
 'use strict';
-const { chromium } = (process.env.NODE_PATH ? require : require('module').createRequire(require('path').join(process.env.LOCALAPPDATA || '', 'yorozu-design', 'pw', 'node_modules', 'x.js')))('playwright');
+const { chromium } = (process.env.NODE_PATH ? require : require('module').createRequire(require('path').join(require('os').homedir(), '.yorozu', 'pw', 'node_modules', 'x.js')))('playwright');
 const { serve } = require('./serve.cjs');
 
 const BLOCK = /cloudflareinsights|googlesyndication|doubleclick/;

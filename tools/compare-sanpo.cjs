@@ -5,7 +5,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
-const { chromium, devices } = (process.env.NODE_PATH ? require : require('module').createRequire(require('path').join(process.env.LOCALAPPDATA || '', 'yorozu-design', 'pw', 'node_modules', 'x.js')))('playwright');
+const { chromium, devices } = (process.env.NODE_PATH ? require : require('module').createRequire(require('path').join(require('os').homedir(), '.yorozu', 'pw', 'node_modules', 'x.js')))('playwright');
 
 const NIGHT = path.resolve(__dirname, '..');
 const SANPO = path.resolve(process.env.SANPO_DIR || path.join(NIGHT, '..', 'hoshizora-sanpo'));
