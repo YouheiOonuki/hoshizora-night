@@ -1,10 +1,10 @@
 // キーボードのフォーカスの輪の確認（night.css の :focus-visible）。CI では走らせない（ブラウザが要る）。
-//   NODE_PATH=$(npm root -g) PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers node tools/check-focus.cjs [スクショの出力先]
+//   PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers node tools/check-focus.cjs [スクショの出力先]
 // Tab を押すと、フォーカスの来た部品に 2px の輪が出る／マウスのクリックでは出ない、を見る
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
-const { chromium } = require('playwright');
+const { chromium } = (process.env.NODE_PATH ? require : require('module').createRequire(require('path').join(require('os').homedir(), '.yorozu', 'pw', 'node_modules', 'x.js')))('playwright');
 const { serve } = require('./serve.cjs');
 
 const OUT = path.resolve(process.argv[2] || path.join(__dirname, '..', '..', 'focus-check'));

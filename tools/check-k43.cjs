@@ -1,5 +1,5 @@
 // K43 生まれた日の星空ポスター（企画書 72）の受け入れの確かめ（Playwright）。
-//   NODE_PATH=$(npm root -g) PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers node tools/check-k43.cjs [出力先]
+//   PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers node tools/check-k43.cjs [出力先]
 // 1 PDF を実際にダウンロードして、寸法（mm）・塗り足しの箱・画像の画素数（= dpi）を読む（A4・A3・B5、300・350 dpi、塗り足し）
 // 2 PNG をダウンロードして、pHYs の dpi・画素数と、名前の付いた明るい星が予測した画素に光っているか（同じ星が同じ位置）
 // 3 外向きの要求が無い（Cloudflare のビーコンは止めて数える）・題名が URL に出ない
@@ -18,7 +18,7 @@ const results = [];
 const ok = (name, pass, detail) => { results.push({ name, pass, detail }); console.log(`${pass ? 'OK ' : 'NG '} ${name}${detail ? ` — ${detail}` : ''}`); };
 
 (async () => {
-  const { chromium } = require('playwright');
+  const { chromium } = (process.env.NODE_PATH ? require : require('module').createRequire(require('path').join(require('os').homedir(), '.yorozu', 'pw', 'node_modules', 'x.js')))('playwright');
   fs.mkdirSync(OUT, { recursive: true });
   const srv = await serve();
   const base = `http://127.0.0.1:${srv.address().port}/hoshizora-night/poster/`;

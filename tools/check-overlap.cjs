@@ -1,12 +1,12 @@
 // 空の上の名前（星座名・星名・惑星・大三角）が、左上の文字（日時・場所・向き）・右上の今夜の出来事・下のボタン列に重ならないことを確かめる。
 // CI では走らせない（ブラウザが要る）。ずらす・隠す決まりそのものは tests/look.test.js（L.avoidShift）で node --test が見る。
-//   NODE_PATH=$(npm root -g) PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers node tools/check-overlap.cjs [スクショの出力先]
+//   PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers node tools/check-overlap.cjs [スクショの出力先]
 // スマホ（iPhone 13 の 390×844・360×740）と PC（1440×900）で、季節（2・4・8・12 月）と向き（北・東・南・西・天頂寄り）を変えて見る。
 // 失敗すると終了コード 1
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
-const { chromium, devices } = require('playwright');
+const { chromium, devices } = (process.env.NODE_PATH ? require : require('module').createRequire(require('path').join(require('os').homedir(), '.yorozu', 'pw', 'node_modules', 'x.js')))('playwright');
 const { serve } = require('./serve.cjs');
 
 const OUT = path.resolve(process.argv[2] || path.join(__dirname, '..', '..', 'k132ov'));

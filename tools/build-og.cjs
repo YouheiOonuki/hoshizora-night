@@ -1,6 +1,6 @@
 // 共有用の OG 画像を月ごとに 12 枚つくる（ROADMAP 7.15.1 の 8。K124 の結果カードと共用できるよう、文字は入れず URL だけ）。
 //   node tools/build-og.cjs --json     og/og.json だけ書く（ブラウザ不要。tools/build-pages.mjs が読む）
-//   NODE_PATH=$(npm root -g) PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers node tools/build-og.cjs   画像も撮る（og/01.jpg〜12.jpg）
+//   PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers node tools/build-og.cjs   画像も撮る（og/01.jpg〜12.jpg）
 // 絵: 東京（都庁）・各月 15 日 21 時（日本時間）の南の空を、フル版の描画器そのもので撮る（#lat,lon,unixtime で開いて止めた画面）。
 // og.json の形（K124 が読む）: { width, height, entryMonth, months: [{ month, file, at, lat, lon, alt, altEn }] }
 'use strict';
@@ -25,7 +25,7 @@ function spec() {
 
 async function shoot(S) {
   const { serve } = require('./serve.cjs');
-  const { chromium } = require('playwright');
+  const { chromium } = (process.env.NODE_PATH ? require : require('module').createRequire(require('path').join(require('os').homedir(), '.yorozu', 'pw', 'node_modules', 'x.js')))('playwright');
   const srv = await serve();
   const base = `http://127.0.0.1:${srv.address().port}/hoshizora-night/`;
   const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
