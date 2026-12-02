@@ -18,7 +18,7 @@ const OG = JSON.parse(fs.readFileSync(path.join(ROOT, 'og', 'og.json'), 'utf8'))
 const SITE = 'https://yorozu-craft.com';
 export const BASE = `${SITE}/hoshizora-night/`;
 const BEACON = `<!-- Cloudflare Web Analytics（Cookie を使わないアクセス解析） --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b79bf821e1fd4b6683866d493b1de426"}'></script><!-- End Cloudflare Web Analytics -->`;
-/** 生成物の印（yorozu-plans D670）。html は doctype が 1 行目なので 2 行目に置く。作る道具が出す（出来たページに手で足さない） */
+/** 生成物の印（yorozu-plans D670・D1294）。html は doctype、sitemap.xml は XML の宣言が 1 行目なので 2 行目に置く。作る道具が出す（出来たページに手で足さない） */
 const MARK = '<!-- 生成物。正本は hoshizora-night の tools/build-pages.mjs（node tools/build-pages.mjs で作る。ここは手で直さない） -->\n';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -326,7 +326,7 @@ export function sitemap() {
     <xhtml:link rel="alternate" hreflang="x-default" href="${BASE}"/>
   </url>`;
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${MARK}<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${url(BASE)}
 ${url(`${BASE}en/`)}
   <url>

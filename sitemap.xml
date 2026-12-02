@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- 生成物。正本は hoshizora-night の tools/build-pages.mjs（node tools/build-pages.mjs で作る。ここは手で直さない） -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://yorozu-craft.com/hoshizora-night/</loc>
