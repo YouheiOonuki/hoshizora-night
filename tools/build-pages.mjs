@@ -18,6 +18,8 @@ const OG = JSON.parse(fs.readFileSync(path.join(ROOT, 'og', 'og.json'), 'utf8'))
 const SITE = 'https://yorozu-craft.com';
 export const BASE = `${SITE}/hoshizora-night/`;
 const BEACON = `<!-- Cloudflare Web Analytics（Cookie を使わないアクセス解析） --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b79bf821e1fd4b6683866d493b1de426"}'></script><!-- End Cloudflare Web Analytics -->`;
+/** 生成物の印（yorozu-plans D670）。html は doctype が 1 行目なので 2 行目に置く。作る道具が出す（出来たページに手で足さない） */
+const MARK = '<!-- 生成物。正本は hoshizora-night の tools/build-pages.mjs（node tools/build-pages.mjs で作る。ここは手で直さない） -->\n';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const META = {
@@ -56,13 +58,12 @@ export function page(lang, month) {
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' }, description: M.desc,
   };
   return `<!DOCTYPE html>
-<html lang="${lang}" data-skin="base">
+${MARK}<html lang="${lang}" data-skin="base">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(M.desc)}">
-<!-- 生成物: tools/build-pages.mjs から作る。手で編集しない -->
 <meta name="robots" content="${month ? 'noindex, follow' : 'index, follow'}">
 <link rel="canonical" href="${canonical}">
 <link rel="alternate" hreflang="ja" href="${BASE}">
@@ -216,13 +217,12 @@ function posterPage() {
     operatingSystem: 'Any', inLanguage: 'ja', offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' }, description: POSTER.desc };
   const opt = (v, t, sel) => `<option value="${v}"${sel ? ' selected' : ''}>${t}</option>`;
   return `<!DOCTYPE html>
-<html lang="ja" data-skin="base">
+${MARK}<html lang="ja" data-skin="base">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(POSTER.title)}</title>
 <meta name="description" content="${esc(POSTER.desc)}">
-<!-- 生成物: tools/build-pages.mjs から作る。手で編集しない -->
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="${POSTER.url}">
 <meta property="og:title" content="${esc(POSTER.title)}">

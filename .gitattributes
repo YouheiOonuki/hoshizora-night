@@ -1,3 +1,5 @@
 # 改行は LF に固定する（PC の core.autocrlf が true でも、作業ツリーを CRLF にしない）。
 # 生成物とテストの突き合わせが CRLF で外れるため（2026-10-10、yorozu-plans BUILDLOG）
 * text=auto eol=lf
+# 生成物の印（yorozu-plans D670）。html は 2 行目に印を持つ。印を置かない生成物はここに名前を書く
+sitemap.xml linguist-generated
