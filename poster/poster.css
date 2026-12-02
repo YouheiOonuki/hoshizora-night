@@ -117,3 +117,12 @@ summary { cursor: pointer; color: var(--ink); }
 .topbar button { min-height: var(--tap); padding: 0 16px; font-size: .9rem; }
 [hidden] { display: none !important; }
 @media print { .topbar { display: none !important; } }
+/* 使い方の頁（guide.html。yorozu-plans Q-1581）もこの皮で読む。型の style.css はこの repo に無いので、文の頁に要る分だけ足す */
+.guide h2 { font-size: 1.1rem; font-weight: 600; margin: 0 0 6px; }
+.guide .to-tool { margin: 0 0 12px; }
+.guide .box p, .guide .box ol, .guide .box ul, .guide .box dl { margin: 8px 0 0; }
+.guide .box ol, .guide .box ul { padding-left: 1.4em; }
+.guide .box li + li { margin-top: 4px; }
+.guide dt { font-weight: 600; margin-top: 8px; }
+.guide dd { color: var(--dim); }
+.guide nav.links ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0 16px; }

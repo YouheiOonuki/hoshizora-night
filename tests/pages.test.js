@@ -13,12 +13,13 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const MONTHS = Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '0'));
 const APP = ['index.html', 'en/index.html', ...MONTHS.map((m) => `m/${m}/index.html`), ...MONTHS.map((m) => `en/m/${m}/index.html`)];
 const POSTER = ['poster/index.html'];   // K43（企画書 72）
+const GUIDE = ['guide.html'];   // 使い方の頁（yorozu-plans Q-1581）
 const LAB = ['tech/index.html', 'sketches/a.html', 'sketches/b.html', 'sketches/c.html'];
 const BEACON = `data-cf-beacon='{"token": "b79bf821e1fd4b6683866d493b1de426"}'`;
 const BASE = 'https://yorozu-craft.com/hoshizora-night/';
 const meta = (html, prop) => { const m = html.match(new RegExp(`<meta (?:property|name)="${prop}" content="([^"]*)"`)); return m && m[1]; };
 
-for (const p of [...APP, ...POSTER, ...LAB]) {
+for (const p of [...APP, ...POSTER, ...GUIDE, ...LAB]) {
   test(`${p}: 広告の script なし・所有確認の meta・計測のビーコン`, () => {
     const html = read(p);
     assert.ok(!/adsbygoogle|pagead2\.googlesyndication|doubleclick/.test(html), '広告の script がある');
@@ -66,16 +67,16 @@ test('ページはひな形（tools/build-pages.mjs）から作ったものと�
 // 全画面の印（yorozu-plans QUEUE Q-601・条件 28・38）: 下へ送れないページは <body> の data-fullscreen で名乗る。
 // ひな形 page() が書く 26 枚が全部名乗り、ほかのページ（ポスター・技術確認・試し描き・404）は名乗らない。root の build-near.mjs がこの印を読む
 test('全画面の印 data-fullscreen は page() が書く 26 枚だけ', () => {
-  const all = [...APP, ...POSTER, ...LAB, '404.html'];
+  const all = [...APP, ...POSTER, ...GUIDE, ...LAB, '404.html'];
   const marked = all.filter((p) => /<body[^>]*\sdata-fullscreen[\s>]/.test(read(p)));
   assert.deepStrictEqual(marked, APP);
   assert.strictEqual(marked.length, 26);
   assert.ok(!/<body[^>]*data-fullscreen/.test(read('poster/index.html')));
 });
 
-test('sitemap: 入口の日英とポスター（月ごとのページは載せない）・hreflang つき', () => {
+test('sitemap: 入口の日英とポスターと使い方（月ごとのページは載せない）・hreflang つき', () => {
   const xml = read('sitemap.xml');
-  assert.deepStrictEqual([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]), [BASE, `${BASE}en/`, `${BASE}poster/`]);
+  assert.deepStrictEqual([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]), [BASE, `${BASE}en/`, `${BASE}poster/`, `${BASE}guide.html`]);
   assert.ok(!xml.includes('/m/'));
   assert.ok(xml.includes('hreflang="en"'));
   // 生成物の印（D670・D1294）: 1 行目は XML の宣言のまま、2 行目に印
@@ -206,4 +207,46 @@ test('ポスター（K43）: 検索に出す・canonical・名前などの文字
   // 日本語の入口から 1 行でつなぐ
   assert.ok(read('index.html').includes('<a href="/hoshizora-night/poster/">星空ポスター</a>'));
   assert.ok(!read('en/index.html').includes('/poster/'));
+});
+
+// 使い方の頁（yorozu-plans Q-1581）: 道具の 2 頁（入口と月ごとの日本語 13 枚・ポスター）の「使い方」はこの頁へ、この頁から 2 頁へ戻る。
+// 軽い版の使い方（/hoshizora-sanpo/about.html）への道は、この頁の中に 1 つだけ残す。英語の画面は軽い版の英語の使い方のまま
+test('使い方の頁と道具の往復: 「使い方」は guide.html へ、guide.html から入口とポスターへ', () => {
+  const ja = ['index.html', ...MONTHS.map((m) => `m/${m}/index.html`), 'poster/index.html'];
+  for (const p of ja) {
+    const html = read(p);
+    assert.strictEqual(html.split('<a href="/hoshizora-night/guide.html">使い方</a>').length, 2, p);
+    assert.ok(!html.includes('/hoshizora-sanpo/about.html'), `${p} に軽い版の使い方への道が残っている`);
+  }
+  for (const p of ['en/index.html', ...MONTHS.map((m) => `en/m/${m}/index.html`)]) {
+    const html = read(p);
+    assert.ok(html.includes('<a href="/hoshizora-sanpo/en/guide.html">How it works</a>') && !html.includes('/hoshizora-night/guide.html'), p);
+  }
+  const g = read('guide.html');
+  const hrefs = [...g.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(g.includes('<a href="/hoshizora-night/">ほしぞらさんぽ フル版を使う</a>') && g.includes('<a href="/hoshizora-night/poster/">星空ポスターを作る</a>'));
+  assert.strictEqual(hrefs.filter((h) => h === '/hoshizora-sanpo/about.html').length, 1);
+  for (const h of ['/about.html', '/privacy-policy.html', '/post/?from=/hoshizora-night/guide.html']) assert.ok(hrefs.includes(h), h);
+});
+
+test('使い方の頁の形: 検索に出す・canonical・h1・よくある質問と FAQPage の問いが同じ・確認日は data から', async () => {
+  const g = read('guide.html');
+  assert.strictEqual(meta(g, 'robots'), 'index, follow');
+  assert.ok(g.includes(`<link rel="canonical" href="${BASE}guide.html">`));
+  assert.strictEqual(meta(g, 'og:url'), `${BASE}guide.html`);
+  assert.ok(meta(g, 'description').length >= 70 && meta(g, 'description').length <= 120);
+  assert.strictEqual((g.match(/<h1>/g) || []).length, 1);
+  assert.ok(g.includes('<html lang="ja" data-skin="base">') && g.includes('/hoshizora-night/poster/poster.css'));
+  const ld = JSON.parse(g.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+  assert.strictEqual(ld['@type'], 'FAQPage');
+  const faq = g.slice(g.indexOf('<h2>よくある質問</h2>'), g.indexOf('</dl>', g.indexOf('<h2>よくある質問</h2>')));
+  const dts = [...faq.matchAll(/<dt>([^<]+)<\/dt>/g)].map((m) => m[1]);
+  assert.deepStrictEqual(ld.mainEntity.map((q) => q.name), dts);
+  assert.ok(dts.length >= 1 && dts.length <= 5);
+  // 確認日は写しの記録（engine/SOURCE.json）・天文イベントの表・都道府県庁の表の CHECKED と同じ日
+  const days = [JSON.parse(read('engine/SOURCE.json')).checked, require('../engine/official-events.js').CHECKED, require('../render/prefectures.js').CHECKED];
+  for (const d of days) assert.ok(g.includes(`<time datetime="${d}">`), d);
+  // 使い方の手順は 4 つまで（WRITING 1 章の道具の上限）
+  const ol = g.match(/<ol>([\s\S]*?)<\/ol>/)[1];
+  assert.ok((ol.match(/<li>/g) || []).length <= 4);
 });

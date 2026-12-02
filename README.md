@@ -141,13 +141,14 @@ yorozu-craft のツールの1つです（共通ルールは [youheioonuki.github
 |---------|------|
 | `index.html` / `en/index.html` | 入口（日英。検索に出す。`tools/build-pages.mjs` の生成物） |
 | `m/01/`〜`m/12/`・`en/m/01/`〜`en/m/12/` | 共有の URL（中身は入口と同じ。OG 画像がその月。noindex・canonical は入口。生成物） |
-| `sitemap.xml` | 入口の日英（hreflang つき。生成物） |
+| `sitemap.xml` | 入口の日英（hreflang つき）・ポスター・使い方（生成物） |
 | `app/night.js` | 画面（操作・時刻・場所・共有・時間たび・クイズ・ひらがな・説明シート・カメラ・fps の段階） |
 | `render/info.js` | 説明シートの中身（軽量版 main.js の openCon・openStar・openBody と同じ組み立て。文は engine/ の写し） |
 | `render/milkyway.jpg`・`render/moon.jpg` | 天の川の全天画像（ESO/S. Brunier、CC BY 4.0）・月の地図（NASA SVS、パブリックドメイン）。`tools/build-textures.py` の生成物 |
 | `render/look.js` | 見せ方の決まり（7.15.1 の数値・企画書 74 の大気・星の色・カメラ）・今夜の見どころ・#・UI の文字列（日英） |
 | `render/night-gl.js` | フル版の描画器（空・大気・天の川・星・太陽と月と惑星の円盤・星座線）。K43 のポスターもこれを大きな canvas に向けて出す（`create(…, { preserve: true })`） |
-| `poster/index.html`・`poster/poster.css` | K43 生まれた日の星空ポスター（ページは生成物） |
+| `poster/index.html`・`poster/poster.css` | K43 生まれた日の星空ポスター（ページは生成物）。`poster.css` は使い方の頁も読む |
+| `guide.html` | 使い方の頁（日本語だけ。型は yorozu-template の `guide.html`。日本語の入口・月ごと・ポスターの「使い方」の行き先。確認日は data の `CHECKED` から入れる。生成物） |
 | `app/poster.js` | ポスターの画面（入力・見本・PDF と PNG の書き出し） |
 | `render/poster.js` | ポスターの決まり（紙・解像度・割り付け・空の円への投影・PDF と PNG） |
 | `tools/check-k43.cjs` | ポスターの受け入れの確かめ（Playwright） |
@@ -163,7 +164,7 @@ yorozu-craft のツールの1つです（共通ルールは [youheioonuki.github
 | `night.css` | 見た目（フル版の画面・試し描き・技術確認） |
 | `tools/sync-from-sanpo.mjs` | 通常版から engine/ に写す・写しを確かめる |
 | `tools/measure-webgl.cjs` | 土台のときの fps・通常版への送り・試し描きのスクショ（Playwright） |
-| `tools/build-pages.mjs` | ページ 27 枚（入口・月ごと 24・ポスター）と sitemap をひな形から作る（`--check` で古いものを知らせる） |
+| `tools/build-pages.mjs` | ページ 28 枚（入口・月ごと 24・ポスター・使い方）と sitemap をひな形から作る（`--check` で古いものを知らせる） |
 | `tools/build-og.cjs` | OG 画像 12 枚を描画器で撮る（`--json` で og.json だけ） |
 | `tools/build-catalog-extra.cjs` | 追加の星表を作る（同じ元データから 5.6 等までを取ると `engine/catalog.js` と一致することを確かめてから書く） |
 | `tools/check-k132.cjs` | 受け入れの確かめ（iPhone の表示・reduced motion・外向きの要求・fps の段階・WebGL 無し・共有・位置情報の拒否） |
