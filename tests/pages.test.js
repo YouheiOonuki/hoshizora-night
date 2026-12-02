@@ -78,6 +78,10 @@ test('sitemap: 入口の日英とポスター（月ごとのページは載せ�
   assert.deepStrictEqual([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]), [BASE, `${BASE}en/`, `${BASE}poster/`]);
   assert.ok(!xml.includes('/m/'));
   assert.ok(xml.includes('hreflang="en"'));
+  // 生成物の印（D670・D1294）: 1 行目は XML の宣言のまま、2 行目に印
+  const lines = xml.split('\n');
+  assert.strictEqual(lines[0], '<?xml version="1.0" encoding="UTF-8"?>');
+  assert.strictEqual(lines[1], '<!-- 生成物。正本は hoshizora-night の tools/build-pages.mjs（node tools/build-pages.mjs で作る。ここは手で直さない） -->');
 });
 
 test('OG 画像: 月ごとに 12 枚、1200×630 の JPEG、合わせて 1 MB 以内', () => {
