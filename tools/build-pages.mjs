@@ -1,5 +1,5 @@
 // フル版のページを 1 つのひな形から作る（手で 26 枚を直さないため）。
-//   node tools/build-pages.mjs           index.html・en/index.html・m/01〜12/・en/m/01〜12/・poster/（K43）・sitemap.xml を書く
+//   node tools/build-pages.mjs           index.html・en/index.html・m/01〜12/・en/m/01〜12/・poster/（K43）・guide.html（使い方）・sitemap.xml を書く
 //   node tools/build-pages.mjs --check   書いてあるものと 1 バイトでも違えば終了コード 1（tests/pages.test.js も同じことを見る）
 // m/MM/ は「この空を共有」の URL（OG 画像がその月のもの。ROADMAP 7.15.1 の 8）。中身は入口と同じ画面で、検索には出さない（canonical は入口）
 // 画面の文字列は render/look.js の TEXT から入れる（英語の語数を 1 か所で数えるため）
@@ -173,7 +173,7 @@ ${MARK}<html lang="${lang}" data-skin="base">
     <button id="helpStart" type="button" class="gold">${lbl(T.helpStart)}</button>
     <p class="links">${en
       ? `<a href="/hoshizora-sanpo/en/calendar/">${T.links.calendar}</a> · <a href="/hoshizora-sanpo/en/planisphere/">${T.links.planisphere}</a> · <a href="/hoshizora-sanpo/en/guide.html">${T.guide}</a> · <a href="/en/about.html">${T.about}</a> · <a href="/en/privacy-policy.html">${T.privacy}</a> · <a href="/hoshizora-night/" hreflang="ja" lang="ja">日本語</a>`
-      : `<a href="/hoshizora-sanpo/zukan/">${T.links.zukan}</a> · <a href="/hoshizora-sanpo/calendar/">${T.links.calendar}</a> · <a href="/hoshizora-sanpo/tsuki/">${T.links.tsuki}</a> · <a href="/hoshizora-sanpo/shinwa/">${T.links.shinwa}</a> · <a href="/hoshizora-sanpo/hayamiban/">${T.links.hayamiban}</a> · <a href="/hoshizora-night/poster/">${T.links.poster}</a> · <a href="/hoshizora-sanpo/about.html">${T.guide}</a> · <a href="/about.html">${T.about}</a> · <a href="/privacy-policy.html">${T.privacy}</a> · <a href="/hoshizora-night/en/" hreflang="en" lang="en">English</a>`}</p>${en ? `
+      : `<a href="/hoshizora-sanpo/zukan/">${T.links.zukan}</a> · <a href="/hoshizora-sanpo/calendar/">${T.links.calendar}</a> · <a href="/hoshizora-sanpo/tsuki/">${T.links.tsuki}</a> · <a href="/hoshizora-sanpo/shinwa/">${T.links.shinwa}</a> · <a href="/hoshizora-sanpo/hayamiban/">${T.links.hayamiban}</a> · <a href="/hoshizora-night/poster/">${T.links.poster}</a> · <a href="/hoshizora-night/guide.html">${T.guide}</a> · <a href="/about.html">${T.about}</a> · <a href="/privacy-policy.html">${T.privacy}</a> · <a href="/hoshizora-night/en/" hreflang="en" lang="en">English</a>`}</p>${en ? `
     <p class="links translation-note">${T.translationNote[0]} <a href="/hoshizora-night/" hreflang="ja">${T.translationNote[1]}</a>${T.translationNote[2]}</p>` : ''}
   </div>
 </div>
@@ -299,7 +299,7 @@ ${['A4', 'A3', 'B5'].map((p, i) => `<label><input type="radio" name="paper" valu
 <label class="check"><input id="dirs" type="checkbox" checked>方位</label>
 </details>
 </form>
-<p class="links"><a href="/hoshizora-night/">フル版で今夜の空を見る</a> · <a href="/hoshizora-sanpo/about.html">使い方</a> · <a href="/about.html">運営者情報</a> · <a href="/privacy-policy.html">プライバシーポリシー</a></p>
+<p class="links"><a href="/hoshizora-night/">フル版で今夜の空を見る</a> · <a href="/hoshizora-night/guide.html">使い方</a> · <a href="/about.html">運営者情報</a> · <a href="/privacy-policy.html">プライバシーポリシー</a></p>
 </main>
 <script src="/hoshizora-night/render/gate.js"></script>
 <script src="/hoshizora-night/engine/astro.js"></script>
@@ -312,6 +312,145 @@ ${['A4', 'A3', 'B5'].map((p, i) => `<label><input type="radio" name="paper" valu
 <script src="/hoshizora-night/render/night-gl.js"></script>
 <script src="/hoshizora-night/render/poster.js"></script>
 <script src="/hoshizora-night/app/poster.js"></script>
+${BEACON}
+</body>
+</html>
+`;
+}
+
+/* ---------- 使い方の頁（yorozu-plans Q-1581。型は yorozu-template の guide.html）。日本語だけ。広告なし ----------
+   書くのは画面・data・README で確かめられる事だけ（天文の説明は書かない）。確認日は data の CHECKED から入れる（日付の控えを持たない）。
+   見た目はポスターと同じ poster/poster.css（型の style.css はこの repo に無い） */
+const SRC = JSON.parse(fs.readFileSync(path.join(ROOT, 'engine', 'SOURCE.json'), 'utf8'));
+const EVENTS_CHECKED = require('../engine/official-events.js').CHECKED;
+const PREFS_CHECKED = require('../render/prefectures.js').CHECKED;
+const jaDate = (d) => { const [y, m, day] = d.split('-'); return `<time datetime="${d}">${y}年${+m}月${+day}日</time>`; };
+export const GUIDE = {
+  title: '使い方・よくある質問｜ほしぞらさんぽ フル版｜yorozu-craft',
+  h1: 'ほしぞらさんぽ フル版の使い方',
+  desc: 'ほしぞらさんぽ フル版（今夜の星空を大きな画面で描くプラネタリウム）と、生まれた日の星空ポスターの使い方、データの出典と確認日、よくある質問、入力の扱いをまとめています。',
+  url: `${BASE}guide.html`,
+  published: '2026-12-03',
+  /** よくある質問（画面の #faq と FAQPage の JSON-LD を同じ配列から書く） */
+  faq: [
+    ['無料で使えますか？', 'はい。会員登録やインストールは要らず、ブラウザだけで使えます。広告もありません。'],
+    ['入力した場所や日時は保存されますか？', '保存しません。共有するときだけ、場所と時刻が URL の「#」の後ろに入ります。'],
+    ['WebGL が使えない端末ではどうなりますか？', '同じ計算の軽い版（ほしぞらさんぽ）へ移ります。'],
+  ],
+};
+function guidePage() {
+  const ld = { '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: GUIDE.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+  const og = OG.months[OG.entryMonth - 1];
+  return `<!DOCTYPE html>
+${MARK}<html lang="ja" data-skin="base">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${esc(GUIDE.title)}</title>
+<meta name="description" content="${esc(GUIDE.desc)}">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="${GUIDE.url}">
+<meta property="og:title" content="${esc(GUIDE.title)}">
+<meta property="og:description" content="${esc(GUIDE.desc)}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="${GUIDE.url}">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="${BASE}${og.file}">
+<meta property="og:image:width" content="${OG.width}">
+<meta property="og:image:height" content="${OG.height}">
+<meta property="og:image:alt" content="${esc(og.alt)}">
+<meta property="og:site_name" content="yorozu-craft">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050a1e">
+<!-- Google AdSense: 使い方の頁も広告なし（フル版の全ページと同じ。root の tools/ad-lists.mjs の META_ONLY_PREFIXES）。サイト所有確認の meta だけ（D118） -->
+<meta name="google-adsense-account" content="ca-pub-5375267956079717">
+<link rel="icon" href="/hoshizora-night/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/hoshizora-night/apple-touch-icon.png">
+<link rel="stylesheet" href="/hoshizora-night/poster/poster.css">
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+</head>
+<body class="guide">
+<main>
+<header>
+<h1>${GUIDE.h1}</h1>
+<p class="lead">使い方・ポスターの印刷・データの出典・よくある質問・ご利用上の注意</p>
+</header>
+<p class="to-tool"><a href="/hoshizora-night/">ほしぞらさんぽ フル版を使う</a> · <a href="/hoshizora-night/poster/">星空ポスターを作る</a></p>
+
+<article class="box" id="howto">
+<h2>使い方</h2>
+<ol>
+<li>空をドラッグで見まわし、ピンチかホイールで拡大します。</li>
+<li>星座・星・月・惑星をタップすると、説明が開きます。</li>
+<li>「時間たび」と下のつまみで、日時を動かします。</li>
+<li>上の場所のボタンで、都道府県庁か今いる場所を選びます。</li>
+</ol>
+<p>下のメニューで、星座線・名まえ・大三角・クイズ・ひらがなモード・赤いライトを切り替えます。街明かり・星座絵・星雲・星団・星の軌跡・双眼鏡・天文イベントは、フル版だけの機能です。ジャイロはスマホでだけ出ます。</p>
+<p>「この空を共有」を押すと、いまの場所と時刻で開く URL を作ります。</p>
+</article>
+
+<article class="box" id="poster">
+<h2>星空ポスターの印刷</h2>
+<ol>
+<li>日付・時刻・場所（都道府県庁 47 か所、または緯度・経度と UTC との差）を入れます。</li>
+<li>紙を A4・A3・B5 から選びます。余白や解像度は「紙・余白・解像度・色」で変えます。</li>
+<li>題名・日付の行・場所の行は「文字」で書き換えます。</li>
+<li>「PDF をダウンロード」か「PNG」で書き出して印刷します。印刷所に出すときは「塗り足し 3 mm」に印を付けます。</li>
+</ol>
+<p class="note">昼や薄明の時刻を選んでも、星は夜と同じように描きます。</p>
+</article>
+
+<article class="box" id="basis">
+<h2>データの出典と確認日</h2>
+<dl class="info">
+<dt>星の位置・計算</dt><dd>Yale Bright Star Catalogue 第5版（Hoffleit &amp; Warren 1991）。計算と星表は「ほしぞらさんぽ」と同じもの（写しの確認日 ${jaDate(SRC.checked)}）</dd>
+<dt>天文イベントの日付</dt><dd>流星群・満月・月食などは、国立天文台の発表を書き写した表（確認日 ${jaDate(EVENTS_CHECKED)}）。月食の時刻はこのサイトの計算で、発表と数分ずれることがあります</dd>
+<dt>都道府県庁の位置</dt><dd>国土数値情報の住所を、地理院地図の住所検索で引いたもの（確認日 ${jaDate(PREFS_CHECKED)}）</dd>
+<dt>画像</dt><dd>${L.CREDITS.milky.ja}（CC BY 4.0）、${L.CREDITS.moon.ja}、${ART_CREDIT.ja}、星雲・星団: ESA/Hubble（CC BY 4.0）</dd>
+<dt>双眼鏡の暗い星</dt><dd>ヒッパルコス星表（Credit: ESA、CC BY-NC 3.0 IGO）</dd>
+<dt>ジャイロの方位</dt><dd>WMM2025（NOAA）</dd>
+</dl>
+</article>
+
+<article class="box" id="faq">
+<h2>よくある質問</h2>
+<dl class="faq">
+${GUIDE.faq.map(([q, a]) => `<dt>${q}</dt>\n<dd>${a}</dd>`).join('\n')}
+</dl>
+</article>
+
+<article class="box" id="notes">
+<h2>ご利用上の注意・データの扱い</h2>
+<ul>
+<li><strong>位置情報</strong>：「いまいる場所の空」を押したときだけ使い、緯度・経度を 0.1° に丸めて星空の計算にだけ使います。どこにも送信しません。</li>
+<li><strong>保存</strong>：場所・時刻・設定はブラウザに保存しません。</li>
+<li><strong>共有リンク</strong>：URL の「#」の後ろに、場所の緯度・経度と時刻が入ります。「#」以降はサーバーに送られません。</li>
+<li><strong>ポスター</strong>：入れた日付・場所・文字は端末の外に出ません。</li>
+</ul>
+<p>軽い版の使い方：<a href="/hoshizora-sanpo/about.html">ほしぞらさんぽについて</a></p>
+<p><a href="/post/?from=/hoshizora-night/guide.html">ご要望・不具合の報告</a>：いただいた内容をもとに直します。お返事はしていません。</p>
+<p>サイト全体の運営者情報・免責事項は<a href="/about.html">こちら</a>、プライバシーポリシーは<a href="/privacy-policy.html">こちら</a>です（すべてのツールで共通）。</p>
+</article>
+
+<article class="box" id="changelog">
+<h2>更新履歴</h2>
+<ul>
+<li>${jaDate(GUIDE.published)} 使い方のページを公開</li>
+</ul>
+</article>
+
+<nav class="links" aria-label="フッターナビゲーション">
+<ul>
+<li><a href="/">yorozu-craft トップ</a></li>
+<li><a href="/hoshizora-night/">ほしぞらさんぽ フル版</a></li>
+<li><a href="/hoshizora-night/poster/">星空ポスター</a></li>
+<li><a href="/hoshizora-night/guide.html" aria-current="page">使い方・よくある質問</a></li>
+<li><a href="/about.html">運営者情報</a></li>
+<li><a href="/privacy-policy.html">プライバシーポリシー</a></li>
+</ul>
+</nav>
+</main>
 ${BEACON}
 </body>
 </html>
@@ -332,13 +471,16 @@ ${url(`${BASE}en/`)}
   <url>
     <loc>${POSTER.url}</loc>
   </url>
+  <url>
+    <loc>${GUIDE.url}</loc>
+  </url>
 </urlset>
 `;
 }
 
 /** 書くもの: [相対パス, 中身] */
 export function outputs() {
-  const out = [['index.html', page('ja', null)], ['en/index.html', page('en', null)], ['sitemap.xml', sitemap()], ['poster/index.html', posterPage()]];
+  const out = [['index.html', page('ja', null)], ['en/index.html', page('en', null)], ['sitemap.xml', sitemap()], ['poster/index.html', posterPage()], ['guide.html', guidePage()]];
   for (let m = 1; m <= 12; m++) {
     const mm = String(m).padStart(2, '0');
     out.push([`m/${mm}/index.html`, page('ja', m)], [`en/m/${mm}/index.html`, page('en', m)]);
