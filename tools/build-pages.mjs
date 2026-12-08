@@ -31,7 +31,7 @@ const META = {
   },
   en: {
     title: 'Night Sky Tonight, Full Version | yorozu-craft',
-    desc: 'Tonight’s sky for your place, drawn large: a deep blue sky, softly glowing stars and the slow turn of the night. Same calculations as the light version. No ads, no sign-up.',
+    desc: 'Tonight’s sky for your place, drawn large: a deep blue sky, softly glowing stars and the slow turn of the night. Same calculations as the light version.',
     monthTitle: (m) => `Night Sky Tonight, Full Version: the sky in ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m - 1]}`,
     locale: 'en_US',
   },
