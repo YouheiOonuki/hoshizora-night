@@ -366,6 +366,7 @@ ${MARK}<html lang="ja" data-skin="base">
 <!-- Google AdSense: 使い方の頁も広告なし（フル版の全ページと同じ。root の tools/ad-lists.mjs の META_ONLY_PREFIXES）。サイト所有確認の meta だけ（D118） -->
 <meta name="google-adsense-account" content="ca-pub-5375267956079717">
 <link rel="icon" href="/hoshizora-night/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/hoshizora-night/apple-touch-icon.png">
 <link rel="stylesheet" href="/hoshizora-night/poster/poster.css">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
