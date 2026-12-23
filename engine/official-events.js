@@ -1,4 +1,4 @@
-/* 生成物・手で編集しない: YouheiOonuki/hoshizora-sanpo@283836b84c7bd26923f9019bd82dd235a1fd83cc の tools/official-events.js を tools/sync-from-sanpo.mjs で写した（確認日 2026-11-14、元の sha256 6096a890d640790fbd3ce59346a89ec2a935f2d8f6295973c57b2adb1ccdd88c） */
+/* 生成物・手で編集しない: YouheiOonuki/hoshizora-sanpo@76bce93929e96d6331d0d804b388e4c8544ba427 の tools/official-events.js を tools/sync-from-sanpo.mjs で写した（確認日 2026-12-23、元の sha256 6096a890d640790fbd3ce59346a89ec2a935f2d8f6295973c57b2adb1ccdd88c） */
 'use strict';
 /* 天文カレンダーの「公的機関の発表」データ（手で入れる。推測で埋めない）
  *

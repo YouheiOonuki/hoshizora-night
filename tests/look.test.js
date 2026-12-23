@@ -58,7 +58,7 @@ test('2 またたき: 3 等より明るい星だけ、±10%、0.5〜1 Hz', () =>
   for (const s of [0, 0.3, 0.999]) { const f = L.twinkleHz(s); assert.ok(f >= 0.5 && f <= 1, String(f)); }
 });
 
-test('3 日周運動: 1 秒 ＝ 1 分（60 倍）が既定で、時間たびの 600・3600 倍も（軽量版と同じ）。4 ピンチは 1〜3 倍。線は #8fb0ff・30%・1 秒', () => {
+test('3 日周運動: 1 秒 ＝ 1 分（60 倍）が既定で、日時を変更の 600・3600 倍も（軽量版と同じ）。4 ピンチは 1〜3 倍。線は #8fb0ff・30%・1 秒', () => {
   assert.strictEqual(L.SPEED, 60);
   assert.deepStrictEqual(L.SPEEDS, [60, 600, 3600]);
   assert.deepStrictEqual(L.ZOOM, { min: 1, max: 3 });

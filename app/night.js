@@ -719,7 +719,7 @@
   if ($('kids')) $('kids').addEventListener('click', () => { setKids(!kids); toast(TT('kidsToast')); });
   $('red').addEventListener('click', () => { red = !red; document.body.classList.toggle('red', red); setPressed('red', red); if (red) toast(TT('redToast')); });
   if ($('moonBtn')) $('moonBtn').addEventListener('click', () => { closePanels(); openBody('moon', true); });
-  // 時間たび
+  // 日時を変更
   function closePanels() { for (const [p, b] of [['timePanel', 'timeBtn'], ['places', 'place'], ['lightPanel', 'lightBtn'], ['dsoPanel', 'dsoBtn'], ['eventPanel', 'eventBtn']]) { $(p).hidden = true; if (b === 'place') $(b).setAttribute('aria-expanded', 'false'); else setPressed(b, b === 'lightBtn' ? lightU > 0 : false); } }
   $('timeBtn').addEventListener('click', () => { const open = $('timePanel').hidden; closePanels(); if (open) { $('timePanel').hidden = false; setPressed('timeBtn', true); } });
   document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', closePanels));

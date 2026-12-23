@@ -48,10 +48,10 @@
 <div class="corner"><button id="helpBtn" type="button" class="round" aria-label="つかいかた">?</button></div>
 <ul id="tonight" class="tonight"></ul>
 <div id="quizBar" class="quizbar" role="status" hidden><span class="qt"><span class="qn" id="qNum"></span><span id="qText"></span></span><button id="qHint" type="button"><span class="ad">ヒント</span><span class="kd">ヒント</span></button></div>
-<div id="eventBar" class="quizbar evbar" role="status" hidden><span class="qt" id="evText"></span><button id="evStop" type="button"><span class="ad">止める</span><span class="kd">とめる</span></button></div>
+<div id="eventBar" class="quizbar evbar" role="status" hidden><span class="qt" id="evText"></span><button id="evStop" type="button"><span class="ad">停止</span><span class="kd">とめる</span></button></div>
 <div class="bottom">
   <div class="row">
-    <button id="play" type="button" class="icon" aria-label="止める"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+    <button id="play" type="button" class="icon" aria-label="停止"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
     <input id="slider" type="range" min="0" max="1439" step="1" value="1260" aria-label="時刻">
     <button id="now" type="button">いま</button>
   </div>
@@ -65,18 +65,18 @@
     <button id="eventBtn" type="button" class="wow" aria-pressed="false" aria-controls="eventPanel"><span class="ad">天文イベント</span><span class="kd">てんもん イベント</span></button>
     <button id="lines" type="button" aria-pressed="true"><span class="ad">星座線</span><span class="kd">せいざの せん</span></button>
     <button id="names" type="button" aria-pressed="true"><span class="ad">名まえ</span><span class="kd">なまえ</span></button>
-    <button id="timeBtn" type="button" aria-pressed="false" aria-controls="timePanel"><span class="ad">時間たび</span><span class="kd">じかんたび</span></button>
+    <button id="timeBtn" type="button" aria-pressed="false" aria-controls="timePanel"><span class="ad">日時を変更</span><span class="kd">じかんを かえる</span></button>
     
     <button id="quiz" type="button" aria-pressed="false"><span class="ad">クイズ</span><span class="kd">クイズ</span></button>
     <button id="kids" type="button" aria-pressed="false"><span class="ad">ひらがなモード</span><span class="kd">ひらがなモード</span></button>
     <button id="aster" type="button" aria-pressed="false"><span class="ad">大三角</span><span class="kd">さんかく</span></button>
     <button id="red" type="button" aria-pressed="false"><span class="ad">赤いライト</span><span class="kd">あかい ライト</span></button>
-    <button id="share" type="button"><span class="ad">この空を共有</span><span class="kd">このそらを おくる</span></button>
+    <button id="share" type="button"><span class="ad">この空を共有</span><span class="kd">このそらを きょうゆう</span></button>
     <a id="light" href="/hoshizora-sanpo/">軽い版</a>
   </nav>
   <p class="credit"><a href="https://www.eso.org/public/images/eso0932a/" rel="noopener">天の川: ESO/S. Brunier</a> · <a href="https://svs.gsfc.nasa.gov/4720/" rel="noopener">月: NASA SVS</a><span id="hipCredit" hidden> · <a href="https://www.cosmos.esa.int/web/hipparcos/catalogues" rel="noopener"><span class="ad">暗い星: ヒッパルコス星表（Credit: ESA、CC BY-NC 3.0 IGO）</span><span class="kd">くらい ほし: ESA</span></a></span><span id="artCredit" hidden> · <a href="https://commons.wikimedia.org/wiki/Category:Firmamentum_Sobiescianum,_sive_uranographia" rel="noopener">星座絵: ヘヴェリウス『Firmamentum Sobiescianum』1690（パブリックドメイン、Wikimedia Commons）</a></span></p>
 </div>
-<div id="timePanel" class="panel" role="group" aria-label="時間たび" hidden>
+<div id="timePanel" class="panel" role="group" aria-label="日時を変更" hidden>
   <div class="panel-top"><span id="tpNow" class="tpnow"></span><button type="button" class="icon close" data-close="timePanel" aria-label="閉じる">×</button></div>
   <div class="tprow"><button type="button" data-month="-1"><span class="ad">−1ヶ月</span><span class="kd">−1かげつ</span></button><button type="button" data-d="-1"><span class="ad">−1日</span><span class="kd">−1にち</span></button><button type="button" data-d="1"><span class="ad">＋1日</span><span class="kd">＋1にち</span></button><button type="button" data-month="1"><span class="ad">＋1ヶ月</span><span class="kd">＋1かげつ</span></button></div>
   <div class="tprow"><button type="button" id="tpNowBtn" class="gold"><span class="ad">いまに戻る</span><span class="kd">いまに もどる</span></button><button type="button" id="tpPlay" aria-pressed="false"></button><button type="button" id="tpSpeed"></button></div>
@@ -110,8 +110,8 @@
 <div id="help" class="help" hidden>
   <div class="helpcard" role="dialog" aria-labelledby="helpTitle">
     <h2 id="helpTitle">ほしぞらさんぽ</h2>
-    <ul class="ad"><li><span class="k">ドラッグ</span><span>空を見まわす（スマホは指でスワイプ）</span></li><li><span class="k">ピンチ / ホイール</span><span>ズームイン・ズームアウト</span></li><li><span class="k">タップ</span><span>星座・星・月・惑星の説明がひらきます</span></li><li><span class="k">時間たび</span><span>時間を動かすと、星と太陽・月が動きます</span></li><li><span class="k">場所</span><span>シドニーに行くと南十字星が見えます</span></li><li><span class="k">赤いライト</span><span>夜の屋外で目が暗さに慣れたまま使えます</span></li><li><span class="k">キーボード</span><span>見たい星を画面のまん中に合わせて Enter を押します</span></li></ul>
-    <ul class="kd"><li><span class="k">ゆびで なぞる</span><span>そらを みまわす</span></li><li><span class="k">2ほんゆび</span><span>おおきく したり ちいさく したり</span></li><li><span class="k">タップ</span><span>せいざや つき の おはなしが ひらくよ</span></li><li><span class="k">じかんたび</span><span>じかんを うごかすと、ほしと たいようが うごく！</span></li><li><span class="k">ばしょ</span><span>シドニーに いくと みなみじゅうじせいが みえる</span></li></ul>
+    <ul class="ad"><li><span class="k">ドラッグ</span><span>空を見まわす（スマホは指でスワイプ）</span></li><li><span class="k">ピンチ / ホイール</span><span>ズームイン・ズームアウト</span></li><li><span class="k">タップ</span><span>星座・星・月・惑星の説明がひらきます</span></li><li><span class="k">日時を変更</span><span>時間を動かすと、星と太陽・月が動きます</span></li><li><span class="k">場所</span><span>シドニーに行くと南十字星が見えます</span></li><li><span class="k">赤いライト</span><span>夜の屋外で目が暗さに慣れたまま使えます</span></li><li><span class="k">キーボード</span><span>見たい星を画面のまん中に合わせて Enter を押します</span></li></ul>
+    <ul class="kd"><li><span class="k">ゆびで なぞる</span><span>そらを みまわす</span></li><li><span class="k">2ほんゆび</span><span>おおきく したり ちいさく したり</span></li><li><span class="k">タップ</span><span>せいざや つき の おはなしが ひらくよ</span></li><li><span class="k">じかんを かえる</span><span>じかんを うごかすと、ほしと たいようが うごく！</span></li><li><span class="k">ばしょ</span><span>シドニーに いくと みなみじゅうじせいが みえる</span></li></ul>
     <button id="helpStart" type="button" class="gold"><span class="ad">はじめる</span><span class="kd">はじめる</span></button>
     <p class="links"><a href="/hoshizora-sanpo/zukan/">星座図鑑</a> · <a href="/hoshizora-sanpo/calendar/">天文カレンダー</a> · <a href="/hoshizora-sanpo/tsuki/">月の出・月の入り</a> · <a href="/hoshizora-sanpo/shinwa/">ギリシャ神話</a> · <a href="/hoshizora-sanpo/hayamiban/">星座早見盤を作る</a> · <a href="/hoshizora-night/poster/">星空ポスター</a> · <a href="/hoshizora-night/guide.html">使い方</a> · <a href="/about.html">運営者情報</a> · <a href="/privacy-policy.html">プライバシーポリシー</a> · <a href="/hoshizora-night/en/" hreflang="en" lang="en">English</a></p>
   </div>

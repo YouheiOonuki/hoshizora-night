@@ -1,12 +1,12 @@
 {
   "repo": "YouheiOonuki/hoshizora-sanpo",
-  "commit": "283836b84c7bd26923f9019bd82dd235a1fd83cc",
-  "checked": "2026-11-14",
+  "commit": "76bce93929e96d6331d0d804b388e4c8544ba427",
+  "checked": "2026-12-23",
   "files": {
     "astro.js": {
       "from": "astro.js",
-      "sha256": "38e75694913d9819e57e9c222feb93c4e2cc34059c032f46e2644fe3a2f07663",
-      "bytes": 8353
+      "sha256": "aee3fddb1eb2203fc05aecbeb503fab226cdb1f821b958901b96db0cf6ee3e2e",
+      "bytes": 9181
     },
     "catalog.js": {
       "from": "catalog.js",
@@ -25,8 +25,8 @@
     },
     "text.js": {
       "from": "text.js",
-      "sha256": "af66020736e8ce0bccdb4ee59f1021c933860d9a7a9ae0b1348082b4117c771a",
-      "bytes": 11469
+      "sha256": "7f4793edcef5642a514e40d3ff3c3c627ffeb4e33a8e66c4712f4d2a6f4af2b9",
+      "bytes": 11479
     }
   }
 }
