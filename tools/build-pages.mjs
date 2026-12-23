@@ -479,9 +479,16 @@ ${url(`${BASE}en/`)}
 `;
 }
 
+// 脚の終わりの、ジャンルへ戻る道の印（間の字は本館の tools/sync-common.mjs --foot が入れるので、今の頁の字を引き継ぐ）
+const GENRE = /<!-- yorozu-foot:begin genre mid -->.*?<!-- yorozu-foot:end -->/;
+function withGenre(rel, html) {
+  const f = path.join(ROOT, rel), now = fs.existsSync(f) && fs.readFileSync(f, 'utf8').match(GENRE);
+  return html.replace(/<p class="links">.*?(?=<\/p>)/, (m) => m + (now ? now[0] : '<!-- yorozu-foot:begin genre mid --><!-- yorozu-foot:end -->'));
+}
+
 /** 書くもの: [相対パス, 中身] */
 export function outputs() {
-  const out = [['index.html', page('ja', null)], ['en/index.html', page('en', null)], ['sitemap.xml', sitemap()], ['poster/index.html', posterPage()], ['guide.html', guidePage()]];
+  const out = [['index.html', withGenre('index.html', page('ja', null))], ['en/index.html', page('en', null)], ['sitemap.xml', sitemap()], ['poster/index.html', withGenre('poster/index.html', posterPage())], ['guide.html', guidePage()]];
   for (let m = 1; m <= 12; m++) {
     const mm = String(m).padStart(2, '0');
     out.push([`m/${mm}/index.html`, page('ja', m)], [`en/m/${mm}/index.html`, page('en', m)]);
