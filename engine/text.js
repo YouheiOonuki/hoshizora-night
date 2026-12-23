@@ -1,4 +1,4 @@
-/* 生成物・手で編集しない: YouheiOonuki/hoshizora-sanpo@283836b84c7bd26923f9019bd82dd235a1fd83cc の text.js を tools/sync-from-sanpo.mjs で写した（確認日 2026-11-14、元の sha256 af66020736e8ce0bccdb4ee59f1021c933860d9a7a9ae0b1348082b4117c771a） */
+/* 生成物・手で編集しない: YouheiOonuki/hoshizora-sanpo@76bce93929e96d6331d0d804b388e4c8544ba427 の text.js を tools/sync-from-sanpo.mjs で写した（確認日 2026-12-23、元の sha256 7f4793edcef5642a514e40d3ff3c3c627ffeb4e33a8e66c4712f4d2a6f4af2b9） */
 'use strict';
 /* =================================================================
    ほしぞらさんぽ — 画面の文言（main.js が使う）
@@ -10,7 +10,7 @@ const TEXT = {
     correct:'○ せいかい！', wrong:'✕ ざんねん',
     dirs:['北','北東','東','南東','南','南西','西','北西'],
     dirsLong:['北','北東','東','南東','南','南西','西','北西'],
-    localTime:'（現地時刻）', traveling:'（時間たび中）',
+    localTime:'（現地時刻）', traveling:'（日時指定）',
     where:(place,dir)=>`${place}の空 ・ ${dir}を向いています`,
     conKind:c=>c.kana+'ざ',
     seasonChip:s=>`${s}の星座`,
@@ -29,7 +29,7 @@ const TEXT = {
     planet:'惑星', satellite:'衛星',
     planetMag:m=>`${m}等`,
     planetDist:(au)=>`地球から 約${(au*1.496).toFixed(1)}億km（光で約${Math.round(au*8.317)}分）`,
-    notNight:'いまは空が明るくて星が見えません。「時間たび」で夜にしてから挑戦してね',
+    notNight:'いまは空が明るくて星が見えません。「日時を変更」で夜にしてから挑戦してね',
     fewCons:'いま空に出ている星座が少ないよ。時間を動かしてみてね',
     quizQ:c=>`「<b>${c.jp}</b>」をさがしてタップ！`,
     quizPerfect:'パーフェクト！きみは星はかせだ！', quizGood:'すごい！あと少しでパーフェクト！',
@@ -45,13 +45,13 @@ const TEXT = {
     noGeo:'この端末では位置情報が使えません', geoFail:'位置情報を取得できませんでした。端末の設定で許可してください',
     geoOk:'いまいる場所の空にしました', here:'いまいる場所',
     dayJump:'今夜21時の空です🌙',
-    linkedToast:(p,place)=>`${+p.month}月${+p.day}日 ${+p.hour}時${p.minute==='00'?'':p.minute+'分'}の${place}の空です（「時間たび」→「いまに戻る」で現在へ）`,
+    linkedToast:(p,place)=>`${+p.month}月${+p.day}日 ${+p.hour}時${p.minute==='00'?'':p.minute+'分'}の${place}の空です（「日時を変更」→「いまに戻る」で現在へ）`,
     focusToast:(c,p,place)=>`${c.jp}がよく見える ${+p.month}月${+p.day}日 21時の${place}の空です`,
   },
   kana: {
     dirs:['きた','','ひがし','','みなみ','','にし',''],
     dirsLong:['きた','ほくとう','ひがし','なんとう','みなみ','なんせい','にし','ほくせい'],
-    localTime:'（げんちの じかん）', traveling:'（じかんたび ちゅう）',
+    localTime:'（げんちの じかん）', traveling:'（じかんを かえたよ）',
     where:(place,dir)=>`${place}の そら ・ ${dir}を むいているよ`,
     conKind:()=>'せいざ',
     seasonChip:s=>`${s}の せいざ`,
@@ -68,7 +68,7 @@ const TEXT = {
     planet:'わくせい', satellite:'えいせい',
     planetMag:m=>`${m}とうせい`,
     planetDist:au=>`ちきゅうから やく${(au*1.496).toFixed(1)}おく キロ`,
-    notNight:'いまは ひるまで ほしが みえないよ。「じかんたび」で よるに してから ちょうせん！',
+    notNight:'いまは ひるまで ほしが みえないよ。「じかんを かえる」で よるに してから ちょうせん！',
     fewCons:'いま でている せいざが すくないよ。じかんを うごかしてみてね',
     quizQ:c=>`「<b>${c.kana}ざ</b>」を さがして タップ！`,
     quizPerfect:'ぜんぶ せいかい！きみは ほしはかせだ！', quizGood:'すごい！あと すこしで ぜんぶ せいかい！',

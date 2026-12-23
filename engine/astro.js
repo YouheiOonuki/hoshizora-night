@@ -1,4 +1,4 @@
-/* 生成物・手で編集しない: YouheiOonuki/hoshizora-sanpo@283836b84c7bd26923f9019bd82dd235a1fd83cc の astro.js を tools/sync-from-sanpo.mjs で写した（確認日 2026-11-14、元の sha256 38e75694913d9819e57e9c222feb93c4e2cc34059c032f46e2644fe3a2f07663） */
+/* 生成物・手で編集しない: YouheiOonuki/hoshizora-sanpo@76bce93929e96d6331d0d804b388e4c8544ba427 の astro.js を tools/sync-from-sanpo.mjs で写した（確認日 2026-12-23、元の sha256 aee3fddb1eb2203fc05aecbeb503fab226cdb1f821b958901b96db0cf6ee3e2e） */
 'use strict';
 /* =================================================================
    ほしぞらさんぽ — 天文計算（ブラウザでも Node でも読める）
@@ -53,10 +53,18 @@ function eclToEq(lon,lat,eps){
 }
 function obliquity(ms){ return (23.439291 - 0.0130042*centuries(ms))*DEG; }
 
+/* ---------------- 月と太陽の平均の角の、世紀の 2 乗の項（度／世紀²） ----------------
+   Simon ほか (1994)・IERS Conventions (2003) の基本引数の t² の係数（秒角）。読んだのは ERFA の
+   fal03.c（月の平均近点角 l）・falp03.c（太陽の平均近点角 l'）・faf03.c（F）・fad03.c（D）・faom03.c（昇交点 Ω）
+   https://github.com/liberfa/erfa/tree/master/src
+   月の近地点引数 w = F − l、太陽の平均黄経 L = F + Ω − D。昔の空（1000 年前で月が約 0.2°）で効く */
+const SEC2={ N:7.4722/3600, w:(-12.7512-31.8792)/3600, M:31.8792/3600,
+             Ls:(-12.7512+7.4722+6.3706)/3600, Ms:-0.5532/3600 };
+
 /* ---------------- 太陽 ---------------- */
 function sun(ms){
-  const n=jd(ms)-2451545.0;
-  const L=(280.460+0.9856474*n)%360, g=((357.528+0.9856003*n)%360)*DEG;
+  const n=jd(ms)-2451545.0, T2=(n/36525)**2;
+  const L=(280.460+0.9856474*n+SEC2.Ls*T2)%360, g=((357.528+0.9856003*n+SEC2.Ms*T2)%360)*DEG;
   const lon=norm((L+1.915*Math.sin(g)+0.020*Math.sin(2*g))*DEG);
   const dist=1.00014-0.01671*Math.cos(g)-0.00014*Math.cos(2*g);   // AU
   const [ra,dec]=eclToEq(lon,0,obliquity(ms));
@@ -65,9 +73,9 @@ function sun(ms){
 
 /* ---------------- 月（Schlyter の簡略理論 + 主要摂動） ---------------- */
 function moon(ms){
-  const d=jd(ms)-2451543.5;
-  const N=(125.1228-0.0529538083*d)*DEG, i=5.1454*DEG, w=(318.0634+0.1643573223*d)*DEG;
-  const a=60.2666, e=0.054900, M=norm((115.3654+13.0649929509*d)*DEG);
+  const d=jd(ms)-2451543.5, T2=centuries(ms)**2;
+  const N=(125.1228-0.0529538083*d+SEC2.N*T2)*DEG, i=5.1454*DEG, w=(318.0634+0.1643573223*d+SEC2.w*T2)*DEG;
+  const a=60.2666, e=0.054900, M=norm((115.3654+13.0649929509*d+SEC2.M*T2)*DEG);
   let E=M+e*Math.sin(M)*(1+e*Math.cos(M));
   for(let k=0;k<5;k++) E=E-(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));
   const xv=a*(Math.cos(E)-e), yv=a*Math.sqrt(1-e*e)*Math.sin(E);
@@ -78,7 +86,7 @@ function moon(ms){
   const zh=r*(Math.sin(vw)*Math.sin(i));
   let lon=Math.atan2(yh,xh), lat=Math.atan2(zh,Math.hypot(xh,yh));
   // 摂動
-  const Ms=norm((356.0470+0.9856002585*d)*DEG), ws=(282.9404+4.70935e-5*d)*DEG;
+  const Ms=norm((356.0470+0.9856002585*d+SEC2.Ms*T2)*DEG), ws=(282.9404+4.70935e-5*d+(SEC2.Ls-SEC2.Ms)*T2)*DEG;
   const Ls=Ms+ws, Lm=N+w+M, D=Lm-Ls, F=Lm-N, Mm=M, s=Math.sin, c=Math.cos;
   lon+=(-1.274*s(Mm-2*D)+0.658*s(2*D)-0.186*s(Ms)-0.059*s(2*Mm-2*D)-0.057*s(Mm-2*D+Ms)
         +0.053*s(Mm+2*D)+0.046*s(2*D-Ms)+0.041*s(Mm-Ms)-0.035*s(D)-0.031*s(Mm+Ms)

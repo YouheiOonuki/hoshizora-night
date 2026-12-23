@@ -275,7 +275,7 @@ ${['A4', 'A3', 'B5'].map((p, i) => `<label><input type="radio" name="paper" valu
 <p id="status" class="status" aria-live="polite"></p>
 <p id="dpiWarn" class="warn" hidden>この端末では、選んだ解像度より低くなります。</p>
 <p id="dayNote" class="note" hidden>この時刻は昼か薄明です。ポスターには星を夜と同じように描きます。</p>
-<div class="frame"><canvas id="preview" aria-label="ポスターの見本"></canvas></div>
+<div class="frame"><canvas id="preview" aria-label="ポスターのプレビュー"></canvas></div>
 <details class="box">
 <summary>文字（題名・日付・場所の行）</summary>
 <label>題名<input id="title" type="text" maxlength="40" placeholder="例: 生まれた日の空"></label>
@@ -384,7 +384,7 @@ ${MARK}<html lang="ja" data-skin="base">
 <ol>
 <li>空をドラッグで見まわし、ピンチかホイールで拡大します。</li>
 <li>星座・星・月・惑星をタップすると、説明が開きます。</li>
-<li>「時間たび」と下のつまみで、日時を動かします。</li>
+<li>「日時を変更」と下のつまみで、日時を動かします。</li>
 <li>上の場所のボタンで、都道府県庁か今いる場所を選びます。</li>
 </ol>
 <p>下のメニューで、星座線・名まえ・大三角・クイズ・ひらがなモード・赤いライトを切り替えます。街明かり・星座絵・星雲・星団・星の軌跡・双眼鏡・天文イベントは、フル版だけの機能です。ジャイロはスマホでだけ出ます。</p>
